@@ -1,0 +1,40 @@
+Watching for file changes with StatReloader
+[11/Jul/2026 00:47:01] "GET / HTTP/1.1" 200 5682
+[11/Jul/2026 00:47:01] "GET /static/catalog/app.css HTTP/1.1" 200 14121
+[11/Jul/2026 00:47:01] "GET /static/catalog/app.js HTTP/1.1" 200 9117
+[11/Jul/2026 00:47:01] "GET /api/v1/products/ HTTP/1.1" 200 1258
+[11/Jul/2026 00:47:02] "GET /api/v2/products/ HTTP/1.1" 200 5574
+[11/Jul/2026 00:47:02] "GET /api/v2/products/ HTTP/1.1" 200 5574
+[11/Jul/2026 00:47:11] "GET /media/products/thumbs/thumb_bag-pou-02.jpg HTTP/1.1" 200 7409
+[11/Jul/2026 00:48:19] "GET / HTTP/1.1" 200 5682
+[11/Jul/2026 00:48:19] "GET /static/catalog/app.css HTTP/1.1" 200 14121
+[11/Jul/2026 00:48:19] "GET /static/catalog/app.js HTTP/1.1" 200 9117
+[11/Jul/2026 00:48:20] "GET /api/v2/categories/ HTTP/1.1" 200 611
+[11/Jul/2026 00:48:20] "GET /api/v1/products/ HTTP/1.1" 200 1258
+[11/Jul/2026 00:48:21] "GET /api/v1/products/ HTTP/1.1" 200 1258
+[11/Jul/2026 00:48:24] "GET /api/v2/products/ HTTP/1.1" 200 5574
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_bag-pou-02.jpg HTTP/1.1" 200 7409
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_bag-edc-01.jpg HTTP/1.1" 200 6440
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_lgt-arc-01.jpg HTTP/1.1" 200 6032
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_dsk-shf-01.jpg HTTP/1.1" 200 7742
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_lgt-clp-02.jpg HTTP/1.1" 200 7173
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_dsk-mat-03.jpg HTTP/1.1" 200 5787
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_dsk-std-02.jpg HTTP/1.1" 200 5819
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_aud-peb-02.jpg HTTP/1.1" 200 6183
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_aud-orb-01.jpg HTTP/1.1" 200 8718
+[11/Jul/2026 00:48:24] "GET /media/products/thumbs/thumb_aud-mon-03.jpg HTTP/1.1" 200 8236
+[11/Jul/2026 00:48:26] "GET /api/v2/products/ HTTP/1.1" 200 5574
+[11/Jul/2026 00:48:28] "GET /api/v2/products/26/ HTTP/1.1" 200 541
+[11/Jul/2026 00:48:29] "GET /api/v1/products/ HTTP/1.1" 200 1258
+[11/Jul/2026 00:48:30] "GET /api/v1/products/26/ HTTP/1.1" 200 121
+[11/Jul/2026 00:48:33] "GET / HTTP/1.1" 200 5682
+[11/Jul/2026 00:48:33] "GET /static/catalog/app.js HTTP/1.1" 304 0
+[11/Jul/2026 00:48:34] "GET /api/v2/categories/ HTTP/1.1" 200 611
+[11/Jul/2026 00:48:34] "GET /api/v1/products/ HTTP/1.1" 200 1258
+[11/Jul/2026 00:48:35] "GET /api/v2/products/ HTTP/1.1" 200 5574
+[11/Jul/2026 00:50:01,930] - Broken pipe from ('127.0.0.1', 53229)
+[11/Jul/2026 00:50:01,931] - Broken pipe from ('127.0.0.1', 53228)
+[11/Jul/2026 00:50:01,935] - Broken pipe from ('127.0.0.1', 53230)
+[11/Jul/2026 00:50:01,935] - Broken pipe from ('127.0.0.1', 53231)
+[11/Jul/2026 00:50:01,936] - Broken pipe from ('127.0.0.1', 53227)
+[11/Jul/2026 00:50:01,944] - Broken pipe from ('127.0.0.1', 53232)

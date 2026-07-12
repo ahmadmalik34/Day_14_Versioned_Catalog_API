@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Showroom · Versioned Catalog API · Django REST Framework</title>
+  <link rel="stylesheet" href="{% static 'catalog/app.css' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23122033'/><rect x='16' y='20' width='32' height='24' rx='2' fill='none' stroke='%232f6df0' stroke-width='4'/><path d='M16 28h32' stroke='%232f6df0' stroke-width='4'/></svg>">
+</head>
+<body>
+
+<!-- ── Top bar ─────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">▦</span>
+    <span class="brand-text">The&nbsp;Showroom
+      <small>Versioned Catalog API · DRF Day 14</small>
+    </span>
+  </div>
+  <span class="spacer"></span>
+  <div class="version-switch" role="tablist" aria-label="API version">
+    <button class="vbtn active" id="vBtnV1" role="tab" type="button">v1</button>
+    <button class="vbtn" id="vBtnV2" role="tab" type="button">v2</button>
+  </div>
+  <a class="topbar-link" id="apiLink" href="/api/v1/products/" target="_blank" rel="noopener">Browsable API ↗</a>
+</header>
+
+<main class="wrap">
+
+  <!-- ── Masthead ──────────────────────────────────────────── -->
+  <section class="masthead">
+    <p class="eyebrow">URL versioning · nested serializers · file uploads · signals</p>
+    <h1>One catalog. Two API versions. <span id="mhVer">v1</span> is live.</h1>
+    <p class="lede">
+      Flip the switch in the header and every card below re-fetches from
+      <code id="mhEndpoint">/api/v1/products/</code>. Same products — a different
+      <b>contract</b>. v1 stays flat and frozen; v2 adds nested categories,
+      image uploads and hyperlinks. Click any card to inspect its raw JSON.
+    </p>
+  </section>
+
+  <!-- ── Version diff banner ───────────────────────────────── -->
+  <section class="diff-strip">
+    <div class="diff-col">
+      <span class="diff-tag v1">v1</span>
+      <ul>
+        <li>flat <code>category</code> string</li>
+        <li>no images</li>
+        <li>frozen contract — never breaks old clients</li>
+      </ul>
+    </div>
+    <div class="diff-arrow">→</div>
+    <div class="diff-col">
+      <span class="diff-tag v2">v2</span>
+      <ul>
+        <li>nested, writable <code>category</code> object</li>
+        <li>image upload + auto <code>thumbnail</code> (post_save signal)</li>
+        <li>HATEOAS <code>url</code> links</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Toolbar ───────────────────────────────────────────── -->
+  <section class="toolbar">
+    <select id="categoryFilter" class="control" aria-label="Filter by category">
+      <option value="">All categories</option>
+    </select>
+    <span class="spacer"></span>
+    <span class="result-meta mono" id="resultMeta">Loading…</span>
+  </section>
+
+  <!-- ── Product grid ──────────────────────────────────────── -->
+  <section class="product-grid" id="grid"></section>
+
+  <div class="empty" id="emptyState" hidden>
+    <div class="empty-mark">▦</div>
+    <h3>Nothing in this aisle.</h3>
+    <p>Pick a different category.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="mono">The Showroom</span> — a Django REST Framework catalog served
+  at <b>two versions</b> from one <b>URLPathVersioning</b> ViewSet.
+  v2 adds writable <b>nested serializers</b>, <b>MultiPartParser</b> image
+  uploads with a <b>post_save</b> thumbnail signal, and a custom exception
+  handler.<br>
+  Server-rendered shell · vanilla-JS client · zero front-end frameworks.
+</footer>
+
+<!-- ── Product / JSON inspector drawer ───────────────────────── -->
+<div class="overlay" id="drawerOverlay" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker mono" id="drawerVer">GET /api/v1/products/1/</span>
+        <h2 id="drawerTitle">Product</h2>
+      </div>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="preview" id="drawerPreview"></div>
+
+      <!-- v2-only image upload -->
+      <div class="upload-box" id="uploadBox" hidden>
+        <div class="upload-head">
+          <span class="mono">POST …/upload_image/</span>
+          <span class="hint">multipart · MultiPartParser</span>
+        </div>
+        <label class="upload-drop" id="uploadDrop">
+          <input type="file" id="uploadInput" accept="image/*" hidden>
+          <span id="uploadLabel">Choose an image — a thumbnail is generated automatically</span>
+        </label>
+        <div class="upload-status" id="uploadStatus" hidden></div>
+      </div>
+
+      <div class="json-head">
+        <span class="mono">Response body</span>
+        <span class="badge" id="jsonVerBadge">v1</span>
+      </div>
+      <pre class="json" id="drawerJson">{}</pre>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="{% static 'catalog/app.js' %}"></script>
+</body>
+</html>
